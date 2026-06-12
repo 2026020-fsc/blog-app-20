@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="../static/css/style.css">
+    <title>blog</title>
+</head>
+
+<header th:fragment="header" class="site-header">
+
+    <div th:if="${session.username == 'admin1'}" class="admin-menu">
+        <p>★管理者としてログイン中★</p>
+        <a href="/admin/management">管理画面へ進む</a>
+    </div>
+
+    <div th:if="${session.username == null}">
+        <a href="/register">新規登録</a>
+    </div>
+
+
+    <span th:if="${session.username}" th:text="${session.username} + ' さん'">admin さん</span>
+    <form th:if="${session.username}" action="/logout" method="post" style="display:inline">
+        <button type="submit">ログアウト</button>
+    </form>
+    <a th:if="${session.username == null}" href="/login">ログイン</a>
+
+
+    <div class="header-inner">
+        <h3 class="site-title">グローバルナビゲーション</h3>
+        <nav class="header-nav">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="/home">ホーム</a></li>
+                <li class="nav-item"><a href="/postedForm">投稿ページ</a></li>
+                <li class="nav-item"><a href="/about">このサイトについて</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+</html>

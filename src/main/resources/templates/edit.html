@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('このサイトについて')}">
+</head>
+
+<body>
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <h2>記事の編集</h2>
+    <form th:action="@{/articles/{id}(id=${articleId})}" method="post" th:object="${blogForm}">
+        <label for="title">タイトル:</label>
+        <input type="text" th:field="*{title}">
+        <label for="sentence">本文:</label>
+        <textarea th:field="*{sentence}" id="sentence" rows="10"></textarea>
+        <button type="submit">更新</button>
+    </form>
+
+    <a th:href="@{/home/{id}(id=${articleId})}" >詳細に戻る</a>
+</body>
+
+</html>

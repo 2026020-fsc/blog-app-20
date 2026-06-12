@@ -1,0 +1,433 @@
+/* ==========================================================================
+   1. 基本設定 & リセット
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    padding-bottom: 60px;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* 中央寄せのコンテナ（body直下の要素を綺麗に収める） */
+body > h2, body > h3, body > p, body > form, body > div, body > label, body > a {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* ==========================================================================
+   2. ヘッダー (fragments/layout)
+   ========================================================================== */
+.site-header {
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    padding: 15px 20px;
+    margin-bottom: 30px;
+}
+
+/* 管理者メニューバー */
+.admin-menu {
+    background-color: #fff3cd;
+    border: 1px solid #ffeeba;
+    color: #856404;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.admin-menu a {
+    background-color: #ffc107;
+    color: #212529;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* ユーザー情報・ログイン状態のエリア */
+.site-header > span, 
+.site-header > form, 
+.site-header > a:not(.nav-item a) {
+    font-size: 0.9rem;
+    margin-right: 15px;
+}
+
+/* グローバルナビゲーション */
+.header-inner {
+    max-width: 800px;
+    margin: 15px auto 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.site-title {
+    font-size: 1.1rem;
+    color: #555;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-item a {
+    font-weight: bold;
+    color: #495057;
+}
+.nav-item a:hover {
+    color: #007bff;
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   3. 見出し & テキスト・メッセージ
+   ========================================================================== */
+h2 {
+    font-size: 1.8rem;
+    color: #212529;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    /* border-left: 5px solid #007bff; */
+    padding-left: 10px;
+}
+
+h3 {
+    margin-bottom: 20px;
+}
+
+/* メッセージ表示 (Flash属性など) */
+p[th\:if*="message"], p.empty {
+    background-color: #e2f0d9;
+    color: #385723;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* 新規登録画面などのエラーメッセージ用 */
+p[style*="color: red;"] {
+    background-color: #f8d7da !important;
+    color: #721c24 !important;
+    border: 1px solid #f5c6cb;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   4. フォーム・入力要素
+   ========================================================================== */
+form {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #495057;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    transition: border-color 0.15s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25);
+}
+
+/* 検索窓のインライン配置用調整 */
+form[action="/search"] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+form[action="/search"] label {
+    margin: 0;
+    white-space: nowrap;
+}
+form[action="/search"] input {
+    margin: 0;
+    flex-grow: 1;
+}
+
+/* ボタン共通 */
+button[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+button[type="submit"]:hover {
+    background-color: #0069d9;
+}
+
+/* ログアウトボタン（ヘッダー用少サイズ） */
+form[action="/logout"] button {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    background-color: #6c757d;
+}
+form[action="/logout"] button:hover {
+    background-color: #5a6268;
+}
+
+/* 削除ボタン */
+.delete-button {
+    background-color: #dc3545 !important;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+.delete-button:hover {
+    background-color: #bd2130 !important;
+}
+
+/* ==========================================================================
+   5. 記事リスト・記事詳細
+   ========================================================================== */
+/* ホームや検索結果の記事一覧 */
+.task-item {
+    display: block;
+    background: #ffffff;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    border-left: 4px solid #6c757d;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.task-item a {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #212529;
+    display: block;
+}
+
+/* 詳細ページの枠 */
+.article-item {
+    display: block;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+}
+
+.article-item div {
+    font-size: 0.85rem;
+    color: #868e96;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 3px;
+}
+
+.article-item span {
+    font-size: 1.2rem;
+    color: #212529;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* 戻るリンクなどの配置調整 */
+body > a {
+    display: inline-block;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   「編集」ボタンと「削除フォーム」を横並びにして中央寄せ
+   ========================================================================== */
+
+/* 1. 編集リンク（a）と削除フォーム（form）を横並びのインラインブロックにする */
+a[href*="edit"], 
+form[action*="delete"] {
+    display: inline-block;
+    vertical-align: middle; /* 縦方向のパディングのズレをあわせる */
+    margin: 10px 5px;       /* ボタン同士の左右のすき間（5px） */
+    width: auto;            /* 横幅を自動調整に */
+}
+
+/* 2. ボタンを配置している親要素（全体）のテキスト配置を中央にする */
+body {
+    text-align: center;
+}
+
+/* 3. ただし、記事詳細のカードの中身（タイトルや本文）まで中央揃えになると見づらいので、左寄せに戻す */
+.article-item {
+    text-align: left;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 4. 編集リンク（aタグ）を削除ボタンと高さの揃った「ボタン風」のデザインにする */
+a[href*="edit"] {
+    background-color: #6c757d;
+    color: white;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 4px;
+    font-weight: bold;
+    text-decoration: none;
+    line-height: 1.2; /* ボタン内の文字の高さを調整 */
+    transition: background-color 0.2s;
+}
+
+a[href*="edit"]:hover {
+    background-color: #5a6268;
+    color: white;
+    text-decoration: none;
+}
+
+/* 5. 削除ボタンの微調整（上のマージンをリセットして横並びを崩さないようにする） */
+.delete-button {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* ==========================================================================
+   本文の複数行テキストエリア（textarea）のスタイル
+   ========================================================================== */
+textarea#sentence {
+    width: 100%;            /* 横幅をいっぱいまで広げる */
+    max-width: 600px;       /* 横に広がりすぎないように制限（読みやすい幅） */
+    min-height: 200px;      /* 最初からしっかり高さを確保（rows="10"に合わせる） */
+    padding: 12px 15px;     /* 内側の余白を作って、文字をパツパツにしない */
+    
+    font-family: inherit;   /* ページ全体のフォント設定（ゴシック体など）を継承する */
+    font-size: 1rem;        /* 文字の大きさを読みやすく調整 */
+    line-height: 1.6;       /* 行間を広げて、長い文章でも見やすくする */
+    
+    background-color: #fff; /* 背景色を白に */
+    border: 1px solid #ced4da; /* 主張しすぎない薄いグレーの枠線 */
+    border-radius: 6px;     /* 四隅を少し丸めてモダンな印象に */
+    
+    box-sizing: border-box; /* パディングや枠線を含めたサイズ計算にする（はみ出し防止） */
+    display: block;         /* 前後の要素と被らないように独立させる */
+    margin: 10px auto 20px auto; /* 上下に余白を作り、左右は中央寄せにする */
+    
+    resize: vertical;       /* 画面右下のつまみで「縦方向だけ」自由に伸ばせるようにする */
+    transition: border-color 0.15s ease, box-shadow 0.15s ease; /* 入力中アニメーション */
+}
+
+/* テキストエリアにカーソルが入った時（フォーカス時）のスタイル */
+textarea#sentence:focus {
+    outline: none;          /* ブラウザ標準の黄色や青い太枠を消す */
+    border-color: #80bdff;  /* 枠線を爽やかな青色に変える */
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* 枠の外側をぼんやり光らせる */
+}
+
+/* ==========================================================================
+   検索フォーム（検索バー）の中央寄せ
+   ========================================================================== */
+
+/* 1. 検索バーを囲んでいる <h3> タグのテキスト配置を中央にする */
+h3:has(form[action="/search"]) {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+/* 2. 検索フォーム自体の幅を整えて中央に配置する */
+form[action="/search"] {
+    display: flex;
+    align-items: center;
+    gap: 10px;                  /* ラベル、入力欄、ボタンの間のすき間 */
+    background: #ffffff;        /* 背景を白に */
+    padding: 12px 20px;         /* 内側の余白 */
+    border-radius: 30px;        /* 両端を丸っこくしてモダンな検索バーに */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* ほんのり上品な影をつける */
+    
+    width: 100%;
+    max-width: 500px;           /* 広がりすぎないようにちょうどいい横幅に制限 */
+    margin: 0 auto;             /* 左右のマージンを自動にして中央寄せ */
+}
+
+/* 3. 「タイトル:」のラベルの調整 */
+form[action="/search"] label {
+    margin: 0;
+    white-space: nowrap;        /* 画面が狭くなっても文字が改行されないようにする */
+    color: #495057;
+    font-size: 0.95rem;
+}
+
+/* 4. キーワード入力欄の調整 */
+form[action="/search"] input#keyword {
+    margin: 0;                  /* 余計な外白をリセット */
+    flex-grow: 1;               /* フォームの空きスペースいっぱいに横幅を広げる */
+    border: 1px solid #dee2e6;
+    border-radius: 20px;        /* 入力欄も角を丸める */
+    padding: 6px 15px;
+    font-size: 0.95rem;
+}
+
+/* 5. 検索ボタンの調整 */
+form[action="/search"] button[type="submit"] {
+    margin: 0;
+    padding: 6px 18px;
+    border-radius: 20px;        /* ボタンも角を丸めてデザインを統一 */
+    font-size: 0.9rem;
+    white-space: nowrap;
+}

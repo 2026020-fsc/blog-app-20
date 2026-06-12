@@ -2,19 +2,21 @@ package com.example.blog_app;
 
 public class Form {
     private String title;
-    private String text;
+    private String sentence;
+    private Long id;
 
-    public Form(String title, String text) {
+    public Form(String title, String sentence, Long id) {
         this.title = title;
-        this.text = text;
+        this.sentence = sentence;
+        this.id = id;
     }
 
-    public String getText() {
-        return text;
+    public String getSentence() {
+        return sentence;
     }
 
-    public void setText(String text) {
-        this.text = text;
+    public void setSentence(String sentence) {
+        this.sentence = sentence;
     }
 
     public String getTitle() {
@@ -23,5 +25,13 @@ public class Form {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 }
